@@ -1,0 +1,13 @@
+﻿{
+    "version":  "1.1.0",
+    "windows_url":  "https://dathevinci.github.io/downloads/DaVinci-Setup.exe",
+    "windows_size_mb":  "1.67",
+    "windows_sha256":  "4C58AAE76C40B082D414F69E9207C811CECBBE26157EBCCD9F668595E66F5CA9",
+    "windows_portable_url":  "https://dathevinci.github.io/downloads/DaVinci-Portable-x64.zip",
+    "windows_portable_mb":  "1.01",
+    "windows_portable_sha":  "235A1D5B4D8D503A9E6E44E1A3BF2C560B8DB0B763E7F77C949A1D9C4FC653FC",
+    "android_version":  "1.1.0",
+    "android_ready":  false,
+    "android_url":  "https://dathevinci.github.io/downloads/da-vinci-1.1.0.apk",
+    "notes":  "Native pure-Rust Windows 11 obsidian frame, official Da Vinci logo, app-only butterfly launch intro, and built-in auto-updater."
+}
