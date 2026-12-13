@@ -1,15 +1,15 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "windows_url": "https://dathevinci.github.io/downloads/DaVinci-Setup.exe",
-  "windows_size_mb": "3.34",
-  "windows_sha256": "7EF637430F8E66C977660E2A4EA34B1589BDC8EA16281B8A73004D6328F0781A",
+  "windows_size_mb": "2.85",
+  "windows_sha256": "6F3421BBDD9DD22915C30DD67D4BB80D1A18B999C2BF1228EAFB42842E850CAF",
   "windows_portable_url": "https://dathevinci.github.io/downloads/DaVinci-Portable-x64.zip",
-  "windows_portable_mb": "0.73",
-  "windows_portable_sha": "1D2211D34CA35FDD520243362AA5A1DEAB161C62175029DC20D8BFBE99764067",
+  "windows_portable_mb": "0.62",
+  "windows_portable_sha": "BDC676DA56936A71A312CFB6A67A9D92A335C921DCC8B3FDB7C10287838D541F",
   "android_version": "1.1.0",
   "android_ready": true,
   "android_url": "https://dathevinci.github.io/downloads/da-vinci-1.1.0.apk",
   "android_size_mb": "2.6",
   "android_sha256": "CD52559475913048E21E9D4E9DE36C398195E57F6A464BB3A5A7880BCB167BEC",
-  "notes": "Official MSVC static-WebView2 single-file build + Inno Setup 6 installer with zero Defender false-positive dropper patterns, native Windows 11 obsidian frame, official Da Vinci logo, and app-only butterfly launch intro."
+  "notes": "New official Spring Autumn Cicada logo everywhere (icon, tray, installer & desktop intro), clean Microsoft MSVC static build + Inno Setup 6 installer."
 }
