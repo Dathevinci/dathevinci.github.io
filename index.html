@@ -289,7 +289,7 @@
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow"><span class="dot-live"></span> Official Native Clients &middot; v1.1.0</div>
+      <div class="eyebrow"><span class="dot-live"></span> <span id="heroEyebrow">Official Native Clients &middot; v1.2.0</span></div>
       <h1>Da Vinci on Windows &amp; Android</h1>
       <p>
         Stream HD anime, read manhwa and official light novels, collect Arise cards, and hang out in guilds inside a fast, distraction-free native sanctuary.
@@ -472,6 +472,8 @@
         if (!data) return;
         if (data.version) {
           document.getElementById("winVerPill").textContent = `v${data.version} · Ready`;
+          const eb = document.getElementById("heroEyebrow");
+          if (eb) eb.textContent = `Official Native Clients · v${data.version}`;
         }
         if (data.windows_size_mb) {
           document.getElementById("winSizeChip").textContent = `${data.windows_size_mb} MB Setup`;

@@ -1,0 +1,123 @@
+name: Build Windows Desktop App (MSVC + Inno Setup)
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "desktop/**"
+      - ".github/workflows/build-windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust MSVC toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop -> target
+
+      - name: Build DaVinci.exe (Microsoft MSVC + Static WebView2Loader + Full VS_VERSION_INFO)
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          cargo build --release --target x86_64-pc-windows-msvc
+          $exe = Get-Item "target\x86_64-pc-windows-msvc\release\DaVinci.exe"
+          Write-Host "Built DaVinci.exe: $([math]::Round($exe.Length / 1MB, 2)) MB"
+
+      - name: Build DaVinci-Setup.exe with Official Inno Setup 6
+        working-directory: desktop
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc "installer.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package Portable ZIP and update downloads/version.json
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $exeSrc   = "desktop\target\x86_64-pc-windows-msvc\release\DaVinci.exe"
+          $setupSrc = "desktop\dist\DaVinci-Setup.exe"
+          $dlDir    = "downloads"
+
+          New-Item -ItemType Directory -Force -Path $dlDir | Out-Null
+          Copy-Item $setupSrc (Join-Path $dlDir "DaVinci-Setup.exe") -Force
+
+          $portDir = "desktop\dist\portable"
+          if (Test-Path $portDir) { Remove-Item -Recurse -Force $portDir }
+          New-Item -ItemType Directory -Force -Path $portDir | Out-Null
+          Copy-Item $exeSrc (Join-Path $portDir "DaVinci.exe") -Force
+          $zipDst = Join-Path $dlDir "DaVinci-Portable-x64.zip"
+          if (Test-Path $zipDst) { Remove-Item -Force $zipDst }
+          Compress-Archive -Path "$portDir\*" -DestinationPath $zipDst -CompressionLevel Optimal
+
+          $winSha = (Get-FileHash (Join-Path $dlDir "DaVinci-Setup.exe") -Algorithm SHA256).Hash
+          $winMb  = [math]::Round((Get-Item (Join-Path $dlDir "DaVinci-Setup.exe")).Length / 1MB, 2)
+          $zipSha = (Get-FileHash $zipDst -Algorithm SHA256).Hash
+          $zipMb  = [math]::Round((Get-Item $zipDst).Length / 1MB, 2)
+
+          $vPath = Join-Path $dlDir "version.json"
+          $existing = if (Test-Path $vPath) { Get-Content -Raw $vPath | ConvertFrom-Json } else { $null }
+
+          $apkPath = Join-Path $dlDir "da-vinci-1.1.0.apk"
+          $apkReady = Test-Path $apkPath
+          $apkSha = if ($apkReady) { (Get-FileHash $apkPath -Algorithm SHA256).Hash } elseif ($existing) { $existing.android_sha256 } else { "" }
+          $apkMb  = if ($apkReady) { "$([math]::Round((Get-Item $apkPath).Length / 1MB, 2))" } elseif ($existing) { $existing.android_size_mb } else { "" }
+
+          $manifest = [ordered]@{
+            version              = "1.2.0"
+            windows_url          = "https://dathevinci.github.io/downloads/DaVinci-Setup.exe"
+            windows_size_mb      = "$winMb"
+            windows_sha256       = $winSha
+            windows_portable_url = "https://dathevinci.github.io/downloads/DaVinci-Portable-x64.zip"
+            windows_portable_mb  = "$zipMb"
+            windows_portable_sha = $zipSha
+            android_version      = "1.1.0"
+            android_ready        = $apkReady
+            android_url          = "https://dathevinci.github.io/downloads/da-vinci-1.1.0.apk"
+            android_size_mb      = "$apkMb"
+            android_sha256       = $apkSha
+            notes                = "Official MSVC static-WebView2 single-file build + Inno Setup 6 installer with zero Defender false-positive dropper patterns, native Windows 11 obsidian frame, official Da Vinci logo, and app-only butterfly launch intro."
+          }
+          $json = $manifest | ConvertTo-Json -Depth 4
+          [IO.File]::WriteAllText($vPath, $json, (New-Object System.Text.UTF8Encoding($false)))
+
+          Write-Host "Setup: $winMb MB ($winSha)"
+          Write-Host "Portable ZIP: $zipMb MB ($zipSha)"
+
+      - name: Commit updated MSVC binaries to GitHub Pages
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads/DaVinci-Setup.exe downloads/DaVinci-Portable-x64.zip downloads/version.json
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "release(windows): v1.2.0 clean MSVC + Inno Setup 6 build [skip ci]"
+            git push origin main
+          }
+
+      - name: Publish GitHub Release v1.2.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.2.0
+          name: Da Vinci Desktop v1.2.0
+          files: |
+            downloads/DaVinci-Setup.exe
+            downloads/DaVinci-Portable-x64.zip
+            downloads/da-vinci-1.1.0.apk
