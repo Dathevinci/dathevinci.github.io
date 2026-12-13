@@ -1,6 +1,6 @@
 [package]
 name = "davinci-desktop"
-version = "1.2.0"
+version = "1.3.0"
 edition = "2021"
 description = "Da Vinci — Native Windows Desktop Client for Anime, Manhwa & Light Novels"
 authors = ["Da Vinci <support@dathevinci.xyz>"]

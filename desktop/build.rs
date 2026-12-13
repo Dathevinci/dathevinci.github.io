@@ -11,8 +11,8 @@ fn main() {
         res.set("OriginalFilename", "DaVinci.exe");
         res.set("InternalName", "DaVinci");
         res.set("LegalCopyright", "Copyright (c) 2026 Da Vinci");
-        res.set_version_info(winres::VersionInfo::PRODUCTVERSION, 0x0001_0002_0000_0000);
-        res.set_version_info(winres::VersionInfo::FILEVERSION, 0x0001_0002_0000_0000);
+        res.set_version_info(winres::VersionInfo::PRODUCTVERSION, 0x0001_0003_0000_0000);
+        res.set_version_info(winres::VersionInfo::FILEVERSION, 0x0001_0003_0000_0000);
         res.compile().expect("Failed compiling Windows PE resources (icon, manifest, VS_VERSION_INFO)");
     }
 }

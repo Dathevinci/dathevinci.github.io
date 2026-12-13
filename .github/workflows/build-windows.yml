@@ -74,25 +74,27 @@ jobs:
           $vPath = Join-Path $dlDir "version.json"
           $existing = if (Test-Path $vPath) { Get-Content -Raw $vPath | ConvertFrom-Json } else { $null }
 
-          $apkPath = Join-Path $dlDir "da-vinci-1.1.0.apk"
-          $apkReady = Test-Path $apkPath
-          $apkSha = if ($apkReady) { (Get-FileHash $apkPath -Algorithm SHA256).Hash } elseif ($existing) { $existing.android_sha256 } else { "" }
-          $apkMb  = if ($apkReady) { "$([math]::Round((Get-Item $apkPath).Length / 1MB, 2))" } elseif ($existing) { $existing.android_size_mb } else { "" }
+          $apkFile = Get-ChildItem $dlDir -Filter "da-vinci-*.apk" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+          $apkReady = $null -ne $apkFile
+          $apkName  = if ($apkReady) { $apkFile.Name } else { "da-vinci-1.1.0.apk" }
+          $apkVer   = if ($apkName -match "da-vinci-(.+)\.apk") { $Matches[1] } else { "1.1.0" }
+          $apkSha   = if ($apkReady) { (Get-FileHash $apkFile.FullName -Algorithm SHA256).Hash } elseif ($existing) { $existing.android_sha256 } else { "" }
+          $apkMb    = if ($apkReady) { "$([math]::Round($apkFile.Length / 1MB, 2))" } elseif ($existing) { $existing.android_size_mb } else { "" }
 
           $manifest = [ordered]@{
-            version              = "1.2.0"
+            version              = "1.3.0"
             windows_url          = "https://dathevinci.github.io/downloads/DaVinci-Setup.exe"
             windows_size_mb      = "$winMb"
             windows_sha256       = $winSha
             windows_portable_url = "https://dathevinci.github.io/downloads/DaVinci-Portable-x64.zip"
             windows_portable_mb  = "$zipMb"
             windows_portable_sha = $zipSha
-            android_version      = "1.1.0"
+            android_version      = "$apkVer"
             android_ready        = $apkReady
-            android_url          = "https://dathevinci.github.io/downloads/da-vinci-1.1.0.apk"
+            android_url          = "https://dathevinci.github.io/downloads/$apkName"
             android_size_mb      = "$apkMb"
             android_sha256       = $apkSha
-            notes                = "Official MSVC static-WebView2 single-file build + Inno Setup 6 installer with zero Defender false-positive dropper patterns, native Windows 11 obsidian frame, official Da Vinci logo, and app-only butterfly launch intro."
+            notes                = "New official Spring Autumn Cicada logo everywhere (icon, tray, installer & desktop intro), clean Microsoft MSVC static build + Inno Setup 6 installer."
           }
           $json = $manifest | ConvertTo-Json -Depth 4
           [IO.File]::WriteAllText($vPath, $json, (New-Object System.Text.UTF8Encoding($false)))
@@ -108,16 +110,16 @@ jobs:
           git add downloads/DaVinci-Setup.exe downloads/DaVinci-Portable-x64.zip downloads/version.json
           git diff --cached --quiet
           if ($LASTEXITCODE -ne 0) {
-            git commit -m "release(windows): v1.2.0 clean MSVC + Inno Setup 6 build [skip ci]"
+            git commit -m "release(windows): v1.3.0 official new logo MSVC + Inno Setup 6 build [skip ci]"
             git push origin main
           }
 
-      - name: Publish GitHub Release v1.2.0
+      - name: Publish GitHub Release v1.3.0
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.0
-          name: Da Vinci Desktop v1.2.0
+          tag_name: v1.3.0
+          name: Da Vinci Desktop v1.3.0
           files: |
             downloads/DaVinci-Setup.exe
             downloads/DaVinci-Portable-x64.zip
-            downloads/da-vinci-1.1.0.apk
+            downloads/da-vinci-*.apk

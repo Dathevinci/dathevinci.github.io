@@ -162,13 +162,13 @@
         will-change: transform, opacity;
       }
       .dv-glow-a {
-        width: 460px; height: 460px;
-        background: radial-gradient(circle, rgba(243, 196, 214, 0.17) 0%, rgba(168, 85, 247, 0.11) 42%, transparent 72%);
+        width: 480px; height: 480px;
+        background: radial-gradient(circle, rgba(126, 194, 186, 0.16) 0%, rgba(168, 85, 247, 0.12) 44%, transparent 72%);
         animation: dvBreath 3.4s ease-in-out infinite alternate;
       }
       .dv-glow-b {
-        width: 620px; height: 620px;
-        background: radial-gradient(circle, rgba(139, 92, 246, 0.11) 0%, rgba(236, 72, 153, 0.05) 45%, transparent 74%);
+        width: 640px; height: 640px;
+        background: radial-gradient(circle, rgba(139, 92, 246, 0.12) 0%, rgba(243, 196, 214, 0.06) 45%, transparent 74%);
         animation: dvBreath 4.2s ease-in-out infinite alternate-reverse;
       }
       .dv-frame-corner {
@@ -222,25 +222,23 @@
         display: flex; flex-direction: column; align-items: center; text-align: center;
       }
       .dv-crest-ring {
-        position: relative; width: 112px; height: 112px; border-radius: 50%;
-        padding: 4px;
-        background: linear-gradient(135deg, rgba(243, 196, 214, 0.48), rgba(168, 85, 247, 0.34), rgba(243, 196, 214, 0.14));
-        box-shadow: 0 0 42px rgba(168, 85, 247, 0.28), 0 0 85px rgba(243, 196, 214, 0.14);
+        position: relative; width: 132px; height: 132px; border-radius: 30px;
+        padding: 2.5px;
+        background: linear-gradient(135deg, rgba(154, 214, 206, 0.52), rgba(168, 85, 247, 0.40), rgba(243, 196, 214, 0.30));
+        box-shadow: 0 0 48px rgba(139, 92, 246, 0.28), 0 0 90px rgba(126, 194, 186, 0.14);
         opacity: 0; transform: scale(0.84) translate3d(0, 10px, 0);
         animation: dvCrestIn 920ms cubic-bezier(0.22, 1, 0.36, 1) 60ms forwards;
       }
       .dv-crest-inner {
-        position: relative; width: 100%; height: 100%; border-radius: 50%;
-        overflow: hidden; background: #050408;
-        box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85);
+        position: relative; width: 100%; height: 100%; border-radius: 27px;
+        overflow: hidden; background: #07060b;
+        box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.65);
       }
-      .dv-crest-poster, .dv-crest-vid {
+      .dv-crest-poster {
         position: absolute; inset: 0; width: 100%; height: 100%;
-        object-fit: cover; object-position: center; transform: scale(1.14);
+        object-fit: cover; object-position: center;
         pointer-events: none;
       }
-      .dv-crest-vid { opacity: 0; transition: opacity 320ms ease; }
-      .dv-crest-vid.ready { opacity: 1; }
 
       .dv-wordmark {
         margin-top: 26px;
@@ -366,15 +364,14 @@
       <div class="dv-frame-corner dv-fc-bl"></div>
       <div class="dv-frame-corner dv-fc-br"></div>
       <div class="dv-motes">${motesHtml}</div>
-      <div class="dv-bfly-path dv-bfly-1">${bflySvg(40, "#F9DCE8", 440)}</div>
-      <div class="dv-bfly-path dv-bfly-2">${bflySvg(34, "#DEC2FF", 500)}</div>
-      <div class="dv-bfly-path dv-bfly-3">${bflySvg(26, "#FAE3EC", 410)}</div>
-      <div class="dv-bfly-path dv-bfly-4">${bflySvg(24, "#C4B5FD", 470)}</div>
+      <div class="dv-bfly-path dv-bfly-1">${bflySvg(40, "#A7DDD6", 440)}</div>
+      <div class="dv-bfly-path dv-bfly-2">${bflySvg(34, "#F2E9CF", 500)}</div>
+      <div class="dv-bfly-path dv-bfly-3">${bflySvg(26, "#D9C498", 410)}</div>
+      <div class="dv-bfly-path dv-bfly-4">${bflySvg(24, "#9AD0C8", 470)}</div>
       <div class="dv-center">
         <div class="dv-crest-ring">
           <div class="dv-crest-inner">
             <img class="dv-crest-poster" src="data:image/jpeg;base64,__DV_BUTTERFLY_B64__" alt="Da Vinci" />
-            <video class="dv-crest-vid" src="/logo.mp4" autoplay loop muted playsinline preload="auto"></video>
           </div>
         </div>
         <div class="dv-wordmark">Da Vinci</div>
@@ -386,15 +383,6 @@
     const prevHtmlOverflow = document.documentElement ? document.documentElement.style.overflow : "";
     if (document.documentElement) document.documentElement.style.overflow = "hidden";
     mountNode(overlay);
-
-    const vid = overlay.querySelector(".dv-crest-vid");
-    if (vid) {
-      vid.muted = true;
-      vid.defaultMuted = true;
-      vid.addEventListener("playing", () => vid.classList.add("ready"), { once: true });
-      const p = vid.play();
-      if (p && p.catch) p.catch(() => {});
-    }
 
     let dismissed = false;
     const dismissIntro = () => {
