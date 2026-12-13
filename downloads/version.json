@@ -1,15 +1,15 @@
 {
-  "version": "1.3.2",
-  "windows_url": "https://dathevinci.github.io/downloads/DaVinci-Setup.exe",
-  "windows_size_mb": "2.71",
-  "windows_sha256": "03404BD5CCBC76666E2F3CF713ECC379C1C55DE7CB053037569DF1E720680F66",
-  "windows_portable_url": "https://dathevinci.github.io/downloads/DaVinci-Portable-x64.zip",
-  "windows_portable_mb": "0.57",
-  "windows_portable_sha": "5BA10A6B40F476843663D5B1574924E83382B4979AB49E34CC6C9A781301CE6C",
-  "android_version": "1.1.0",
-  "android_ready": true,
-  "android_url": "https://dathevinci.github.io/downloads/da-vinci-1.1.0.apk",
-  "android_size_mb": "2.6",
-  "android_sha256": "CD52559475913048E21E9D4E9DE36C398195E57F6A464BB3A5A7880BCB167BEC",
-  "notes": "Unified centered glowing butterfly logo everywhere (Start Menu, Desktop, Taskbar, Titlebar, Tray, Installer, Website & Android)."
+    "version":  "1.3.2",
+    "windows_url":  "https://dathevinci.github.io/downloads/DaVinci-Setup.exe",
+    "windows_size_mb":  "2.71",
+    "windows_sha256":  "03404BD5CCBC76666E2F3CF713ECC379C1C55DE7CB053037569DF1E720680F66",
+    "windows_portable_url":  "https://dathevinci.github.io/downloads/DaVinci-Portable-x64.zip",
+    "windows_portable_mb":  "0.57",
+    "windows_portable_sha":  "5BA10A6B40F476843663D5B1574924E83382B4979AB49E34CC6C9A781301CE6C",
+    "android_version":  "1.2.1",
+    "android_ready":  true,
+    "android_url":  "https://dathevinci.github.io/downloads/da-vinci-1.2.1.apk",
+    "android_size_mb":  "2.62",
+    "android_sha256":  "F7993D84F22F560B15347CA0507E47CDAD18222B69D40BF8C43C6E3A841EC1C2",
+    "notes":  "Unified centered glowing butterfly logo everywhere across Windows v1.3.2, Android v1.2.1, and dathevinci.xyz."
 }
