@@ -2,7 +2,7 @@
 ; Uses Inno Setup's globally recognized standard installer stub (zero custom dropper heuristics).
 
 #define MyAppName "Da Vinci"
-#define MyAppVersion "1.3.1"
+#define MyAppVersion "1.3.2"
 #define MyAppPublisher "Da Vinci"
 #define MyAppURL "https://www.dathevinci.xyz"
 #define MyAppExeName "DaVinci.exe"
@@ -31,11 +31,11 @@ CloseApplications=yes
 RestartApplications=no
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-VersionInfoVersion=1.3.1.0
+VersionInfoVersion=1.3.2.0
 VersionInfoCompany=Da Vinci
 VersionInfoDescription=Da Vinci Desktop Setup
 VersionInfoProductName=Da Vinci
-VersionInfoProductVersion=1.3.1.0
+VersionInfoProductVersion=1.3.2.0
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
